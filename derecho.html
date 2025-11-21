@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derecho Informático en México</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #f0f0f0;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            transform: scale(1.05);
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: scale(1.05);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .opinion-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+            font-style: italic;
+        }
+
+        .opinion-author {
+            font-weight: bold;
+            color: #764ba2;
+            margin-top: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #667eea;
+        }
+
+        .interactive-quiz {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .quiz-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .quiz-result.correct {
+            background: #51cf66;
+            color: white;
+            display: block;
+        }
+
+        .quiz-result.incorrect {
+            background: #ff6b6b;
+            color: white;
+            display: block;
+        }
+
+        .accordion {
+            margin: 2rem 0;
+        }
+
+        .accordion-item {
+            margin: 1rem 0;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .accordion-header:hover {
+            opacity: 0.9;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .author-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .author-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .author-card h3 {
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 40px;
+            }
+
+            .timeline-marker {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>⚖️ Derecho Informático en México</h1>
+            <p class="subtitle">Navegando el Mundo Digital con Marco Legal</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showSection('intro')">🏠 Inicio</button>
+        <button class="tab-btn" onclick="showSection('internet')">🌐 Internet en México</button>
+        <button class="tab-btn" onclick="showSection('expresion')">💬 Libertad de Expresión</button>
+        <button class="tab-btn" onclick="showSection('privacidad')">🔒 Privacidad</button>
+        <button class="tab-btn" onclick="showSection('comercio')">🛒 Comercio Electrónico</button>
+        <button class="tab-btn" onclick="showSection('propiedad')">©️ Propiedad Intelectual</button>
+        <button class="tab-btn" onclick="showSection('delitos')">🚨 Delitos Cibernéticos</button>
+        <button class="tab-btn" onclick="showSection('contratos')">📝 Contratos Digitales</button>
+    </div>
+
+    <div class="container">
+        <div id="intro" class="section active">
+            <h2>Bienvenido al Mundo del Derecho Informático</h2>
+            
+            <div class="card">
+                <h3>🎯 ¿Qué es el Derecho Informático?</h3>
+                <p>Internet ha dejado de ser una herramienta extra para convertirse en el entorno donde sucede gran parte de nuestra vida. Compramos la despensa en apps, trabajamos en la nube, "firmamos" documentos con un clic y nos enteramos de las noticias por redes sociales. Esta transformación digital llegó a México con una fuerza imparable y, naturalmente, puso en jaque a nuestras leyes.</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">Usuarios de Internet en México</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2013</div>
+                    <div class="stat-label">Internet como Derecho Constitucional</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Temas Fundamentales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Retos Legales Digitales</div>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/WqWxnBRsSjI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800" alt="Tecnología Legal">
+                    <div class="image-overlay">
+                        <h4>Justicia Digital</h4>
+                        <p>La transformación de los tribunales mexicanos</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800" alt="Ciberseguridad">
+                    <div class="image-overlay">
+                        <h4>Ciberseguridad</h4>
+                        <p>Protegiendo tus datos en la era digital</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800" alt="E-commerce">
+                    <div class="image-overlay">
+                        <h4>Comercio Electrónico</h4>
+                        <p>Compras seguras en línea</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="internet" class="section">
+            <h2>🌐 Internet en México y su Repercusión en el Derecho</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2013: Internet como Derecho Humano</h3>
+                        <p>Reforma al Artículo 6° de la Constitución. El Estado garantiza el derecho de acceso a las tecnologías de la información, incluida la banda ancha e Internet.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Programas de Conectividad</h3>
+                        <p>Implementación de "Internet para Todos" y la Red Compartida para llevar conectividad a zonas rurales.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Justicia Digital</h3>
+                        <p>Implementación del Juicio en Línea y el Expediente Electrónico en tribunales federales.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        El Juicio en Línea
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>¿Cómo funciona?</strong></p>
+                            <ul>
+                                <li>📄 <strong>Sin ir al Juzgado:</strong> Presenta demandas desde tu casa subiendo documentos PDF a plataformas oficiales</li>
+                                <li>📧 <strong>Notificaciones por Correo:</strong> Recibe avisos de resoluciones vía email</li>
+                                <li>✅ <strong>Validez Total:</strong> Los archivos digitales tienen el mismo valor que los documentos físicos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Equivalencia Funcional
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>El Código de Comercio y el Código Civil Federal reconocen que un mensaje de datos (correo, WhatsApp, contrato PDF) vale lo mismo que un documento en papel si cumple las mismas funciones.</p>
+                            <p><strong>La Firma Electrónica</strong> tiene plena validez legal. Tu e.firma del SAT puede firmar contratos con efecto jurídico completo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        El Desfase Legislativo
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>⚠️ <strong>El Problema:</strong> Mientras el Congreso discute una ley, la tecnología ya cambió. Las leyes siempre van persiguiendo a la tecnología sin alcanzarla.</p>
+                            <p>Nuestras leyes están llenas de "parches" intentando regular cosas como criptomonedas o el metaverso, creando lagunas legales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opinion-box">
+                <p>"De poco sirve que la Constitución diga que Internet es un derecho si en mi pueblo la señal ni llega. Siento que es un derecho 'de lujo' y no para todos."</p>
+                <p class="opinion-author">— Dulce Daniela Aguilar Aviña</p>
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/03sAmpXHkFQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div id="expresion" class="section">
+            <h2>💬 Libertad de Expresión en el Ámbito Digital</h2>
+
+            <div class="card">
+                <h3>🔓 ¿Pueden los Funcionarios Bloquearte en Redes?</h3>
+                <p><strong>Criterio de la SCJN:</strong> Los funcionarios públicos NO pueden bloquear a ciudadanos en redes sociales si usan esas cuentas para informar sobre su trabajo.</p>
+                <p>Al bloquearte, no solo te impiden comentar, sino que te impiden acceder a información pública, violando tu derecho humano a estar informado.</p>
+            </div>
+
+            <div class="interactive-quiz">
+                <div class="quiz-question">❓ ¿Cuándo puede un funcionario bloquearte en redes sociales?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        A) Cuando le haces críticas fuertes a su gestión
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        B) Cuando compartes noticias negativas sobre él
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">
+                        C) Solo si hay amenazas graves contra su integridad física
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        D) Nunca puede bloquearte
+                    </div>
+                </div>
+                <div class="quiz-result"></div>
+            </div>
+
+            <div class="card">
+                <h3>📰 La Batalla contra las "Fake News"</h3>
+                <p><strong>¿Por qué no se prohíben?</strong> Darle al gobierno el poder de decidir qué es "verdad" y qué es "mentira" es muy peligroso. Podrían usar esa ley para borrar críticas legítimas.</p>
+                <p><strong>El mecanismo de defensa:</strong> El "Derecho de Réplica". Si un medio digital publica algo falso sobre ti, puedes exigir que publiquen tu versión con el mismo espacio.</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">⚖️</div>
+                    <div class="stat-label">Malicia Efectiva</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🗣️</div>
+                    <div class="stat-label">Libertad de Expresión</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🚫</div>
+                    <div class="stat-label">No al Bloqueo Arbitrario</div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        El Estándar de "Malicia Efectiva"
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Para que un funcionario público pueda demandar a alguien por una nota falsa, debe probar que:</p>
+                            <ul>
+                                <li>La persona SABÍA que era falsa</li>
+                                <li>La publicó INTENCIONALMENTE para dañar</li>
+                                <li>O actuó con total despreocupación por verificar la verdad</li>
+                            </ul>
+                            <p>Esto protege el debate democrático y dificulta que los políticos demanden a ciudadanos por críticas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Derecho al Olvido
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>En México:</strong> La SCJN determinó que el derecho al olvido NO puede estar por encima del derecho a la información.</p>
+                            <p>No se puede obligar a Google o periódicos a borrar historia verídica, porque eso sería reescribir el pasado y afectaría el derecho de la sociedad a tener memoria.</p>
+                            <p>Se priorizó el "Derecho a la Verdad" sobre el deseo individual de "limpiar" el pasado digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opinion-box">
+                <p>"No me gusta que Meta (Facebook) sea quien decida qué puedo decir. Son una empresa de EE.UU. y sus reglas son súper raras."</p>
+                <p class="opinion-author">— Margarita Berver Bautista</p>
+            </div>
+        </div>
+
+        <div id="privacidad" class="section">
+            <h2>🔒 Derecho a la Privacidad</h2>
+
+            <div class="card">
+                <h3>🛡️ La LFPDPPP y los Derechos ARCO</h3>
+                <p>La Ley Federal de Protección de Datos Personales en Posesión de los Particulares te otorga cuatro superpoderes legales:</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">A</div>
+                    <div class="stat-label">Acceso: "¿Qué datos tienes de mí?"</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">R</div>
+                    <div class="stat-label">Rectificación: "Corrige ese dato"</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">C</div>
+                    <div class="stat-label">Cancelación: "Borra mis datos"</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">O</div>
+                    <div class="stat-label">Oposición: "No uses mis datos para publicidad"</div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Personas Públicas vs. Privadas
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>👤 Personas Privadas:</strong> Tienen la protección más alta. Nadie puede publicar sus datos sin permiso.</p>
+                            <p><strong>🏛️ Personas Públicas (Funcionarios):</strong> Su esfera de privacidad es más reducida. Al aceptar un cargo público, se someten al escrutinio de la sociedad.</p>
+                            <p><strong>⭐ Figuras Públicas por Fama:</strong> Artistas, deportistas, influencers. Aunque no son gobierno, al exponerse reducen su expectativa de privacidad.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Datos Sensibles
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>⚠️ <strong>Protección Especial para:</strong></p>
+                            <ul>
+                                <li>🏥 Datos de salud</li>
+                                <li>✝️ Religión</li>
+                                <li>🏳️‍🌈 Preferencia sexual</li>
+                                <li>👆 Huellas digitales</li>
+                                <li>🗳️ Afiliación política</li>
+                            </ul>
+                            <p>Para usar estos datos, la empresa necesita tu consentimiento EXPRESO y por escrito. No basta con una casilla pre-marcada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        El INAI: Guardián de tus Datos
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales</strong></p>
+                            <p>Si una empresa usa mal tus datos, no vas a la policía, vas al INAI. Tiene poder para:</p>
+                            <ul>
+                                <li>💰 Imponer multas millonarias</li>
+                                <li>🔍 Investigar violaciones</li>
+                                <li>⚖️ Resolver controversias</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800" alt="Privacidad de Datos">
+                    <div class="image-overlay">
+                        <h4>Protección de Datos</h4>
+                        <p>Tus datos son oro digital</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800" alt="Seguridad Digital">
+                    <div class="image-overlay">
+                        <h4>Seguridad Digital</h4>
+                        <p>INAI vigila tus derechos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opinion-box">
+                <p>"Los derechos ARCO suenan bien en papel, pero ¿alguien ha intentado usarlos? Las empresas te ponen mil trabas o ni te contestan."</p>
+                <p class="opinion-author">— Dayanna Laetitia Morfin Robles</p>
+            </div>
+        </div>
+
+        <div id="comercio" class="section">
+            <h2>🛒 Prácticas Mercantiles a través de Internet</h2>
+
+            <div class="card">
+                <h3>📜 Artículo 76 Bis - La "Biblia" del E-commerce</h3>
+                <p>La Ley Federal de Protección al Consumidor establece reglas claras para toda tienda en línea en México:</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">📍</div>
+                    <div class="stat-label">Identidad Real: Dirección física y RFC</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💵</div>
+                    <div class="stat-label">Precios Totales: Sin sorpresas al final</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🔐</div>
+                    <div class="stat-label">Seguridad: Cifrado HTTPS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🛡️</div>
+                    <div class="stat-label">Privacidad: No vender tus datos</div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Herramientas de PROFECO
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>✅ Distintivo Digital PROFECO:</strong> Sello de "Tienda Verificada". PROFECO audita que cumplan todas las leyes.</p>
+                            <p><strong>🔍 Monitoreo de Tiendas Virtuales:</strong> Herramienta web para buscar tiendas y ver si cumplen con la ley o tienen quejas.</p>
+                            <p><strong>⚖️ Concilianet:</strong> Plataforma de justicia digital para resolver disputas sin ir a oficinas físicas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Patrones Oscuros (Dark Patterns)
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>⚠️ <strong>Trucos de diseño para manipularte:</strong></p>
+                            <ul>
+                                <li>⏰ Relojes de cuenta regresiva falsos</li>
+                                <li>🔍 Botón de "Cancelar" escondido</li>
+                                <li>🛒 Productos extra agregados sin que te des cuenta</li>
+                                <li>💳 Suscripciones imposibles de cancelar</li>
+                            </ul>
+                            <p>La reforma "un clic para cancelar" busca combatir estas prácticas abusivas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        El Reto Transfronterizo
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>🌍 <strong>El Gran Problema:</strong> Si compras en una página de China o EE.UU. y no te envían el producto, PROFECO no puede hacer nada.</p>
+                            <p>La ley mexicana solo aplica en territorio nacional. Si la empresa no tiene oficinas aquí, estás legalmente desamparado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/sXH6j5AYl7A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div class="opinion-box">
+                <p>"Odio cuando quieres cancelar una suscripción y el botón está escondido o te hacen pasar por mil pantallas. Esas 'trampas' deberían ser ilegales."</p>
+                <p class="opinion-author">— Gloria Ximena Rodríguez Flores</p>
+            </div>
+        </div>
+
+        <div id="propiedad" class="section">
+            <h2>©️ Propiedad Intelectual en Internet</h2>
+
+            <div class="card">
+                <h3>⚡ Sistema "Aviso y Retirada" (Notice and Takedown)</h3>
+                <p>Con la entrada en vigor del T-MEC en 2020, México adoptó un sistema similar al de Estados Unidos:</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1️⃣ El Aviso</h3>
+                        <p>El titular de derechos detecta su contenido subido sin permiso y envía un "Aviso" a la plataforma.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2️⃣ Retirada Inmediata</h3>
+                        <p>La plataforma DEBE quitar el contenido de inmediato para evitar responsabilidad legal.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>3️⃣ Contra-Aviso</h3>
+                        <p>El usuario puede enviar un "Contra-aviso" si cree que tiene derecho. Si no hay demanda en 15 días, se restaura.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Candados Digitales (DRM)
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>¿Qué son?</strong> Medidas Tecnológicas de Protección que impiden copiar contenido digital.</p>
+                            <p><strong>Ejemplos:</strong></p>
+                            <ul>
+                                <li>🎬 No puedes copiar películas de Netflix</li>
+                                <li>📚 E-books que no se pueden imprimir</li>
+                                <li>🎮 Consolas bloqueadas para juegos específicos</li>
+                            </ul>
+                            <p>⚠️ <strong>La Polémica:</strong> Es ILEGAL romper estos candados, incluso para reparar tu propio dispositivo. Esto afecta el "Derecho a Reparar".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Ciberokupación (Cybersquatting)
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>El Problema:</strong> Personas que registran nombres de dominio de marcas famosas antes que la empresa, con la intención de venderlos caro.</p>
+                            <p><strong>La Solución:</strong> La ley y organismos como la OMPI tienen procesos rápidos para recuperar dominios si demuestras:</p>
+                            <ul>
+                                <li>✅ Tienes la marca registrada</li>
+                                <li>⚠️ El otro actuó de mala fe</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2020</div>
+                    <div class="stat-label">Reforma por T-MEC</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Días para Contra-Aviso</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🚫</div>
+                    <div class="stat-label">Ilegal Romper DRM</div>
+                </div>
+            </div>
+
+            <div class="opinion-box">
+                <p>"Es absurdo que sea ilegal reparar tu propio celular o tu tractor porque tienes que 'eludir un candado digital'. Eso no protege al artista, protege el monopolio de las empresas."</p>
+                <p class="opinion-author">— Margarita Berver Bautista</p>
+            </div>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=800" alt="Copyright">
+                    <div class="image-overlay">
+                        <h4>Derechos de Autor</h4>
+                        <p>Protección en la era digital</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=800" alt="T-MEC">
+                    <div class="image-overlay">
+                        <h4>T-MEC 2020</h4>
+                        <p>Nuevas reglas internacionales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="delitos" class="section">
+            <h2>🚨 Prácticas Delictivas a través de Internet</h2>
+
+            <div class="card">
+                <h3>⚖️ Delito de "Acceso Ilícito" (Art. 211 bis CPF)</h3>
+                <p>El Código Penal Federal castiga con cárcel a quien:</p>
+                <ul>
+                    <li>🔓 Entre a un sistema informático sin permiso (hackear)</li>
+                    <li>🗑️ Destruya o altere información</li>
+                    <li>📥 Copie información sin autorización</li>
+                </ul>
+                <p><strong>⚠️ Las penas aumentan</strong> si el sistema atacado es del gobierno, seguridad pública o bancos.</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">211 bis</div>
+                    <div class="stat-label">Artículo CPF</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🔒</div>
+                    <div class="stat-label">Ley Olimpia</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💰</div>
+                    <div class="stat-label">Montadeudas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🛡️</div>
+                    <div class="stat-label">CERT-MX</div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Ley Olimpia: Violencia Digital
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>¿Qué castiga?</strong> La difusión, publicación o amenaza de difundir contenido íntimo (fotos, videos sexuales) sin consentimiento.</p>
+                            <p><strong>El Cambio:</strong> Antes las autoridades decían "es virtual" o "tú te tomaste la foto". Ahora se reconoce como violencia sexual real con consecuencias penales graves.</p>
+                            <p><strong>Impacto:</strong> Ha permitido perseguir la "pornovenganza" y extorsión sexual, reconociendo el daño psicológico profundo que causa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Los "Montadeudas"
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>¿Cómo operan?</strong></p>
+                            <ol>
+                                <li>📱 Apps de préstamos rápidos que piden acceso a tus contactos y galería</li>
+                                <li>💸 Te prestan dinero con intereses impagables</li>
+                                <li>😈 Al atrasarte, usan tu información para extorsionarte</li>
+                                <li>📸 Mandan mensajes a tus contactos o editan fotos tuyas</li>
+                            </ol>
+                            <p><strong>El Reto:</strong> Operan desde el extranjero o desaparecen rápidamente, dificultando su persecución.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        El Problema de la Evidencia Digital
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Cadena de Custodia:</strong> Una captura de pantalla simple no es suficiente porque es fácil de falsificar.</p>
+                            <p><strong>Se necesita:</strong></p>
+                            <ul>
+                                <li>🔬 Peritos especializados</li>
+                                <li>📊 Extracción forense de datos</li>
+                                <li>🕐 Metadatos y direcciones IP</li>
+                                <li>✅ Garantizar que no fue alterado</li>
+                            </ul>
+                            <p><strong>CERT-MX:</strong> Centro de Respuesta a Incidentes Cibernéticos de la Guardia Nacional, la "ciberpolicía" de México.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/uPvqoG_Boh8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div class="opinion-box">
+                <p>"La Ley Olimpia es un gran logro. Antes, pasar fotos íntimas de alguien era 'normal' o no era delito. Ahora por fin se reconoce que es violencia."</p>
+                <p class="opinion-author">— Dulce Daniela Aguilar Aviña</p>
+            </div>
+
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="Ciberseguridad">
+                    <div class="image-overlay">
+                        <h4>Ciberdelitos</h4>
+                        <p>Protección contra amenazas digitales</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800" alt="Seguridad">
+                    <div class="image-overlay">
+                        <h4>CERT-MX</h4>
+                        <p>La ciberpolicía de México</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contratos" class="section">
+            <h2>📝 Contratos Relacionados con Internet</h2>
+
+            <div class="card">
+                <h3>🖱️ ¿Por qué vale un Clic?</h3>
+                <p>El Artículo 1803 del Código Civil Federal establece que el consentimiento puede expresarse por medios electrónicos.</p>
+                <p><strong>Tu firma electrónica</strong> (e.firma del SAT) tiene el MISMO valor legal que tu firma autógrafa en papel.</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">📋</div>
+                    <div class="stat-label">Click-wrap (Fuerte)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">👀</div>
+                    <div class="stat-label">Browse-wrap (Débil)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">✍️</div>
+                    <div class="stat-label">Firma Electrónica Válida</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">⚖️</div>
+                    <div class="stat-label">Contratos de Adhesión</div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Click-wrap vs. Browse-wrap
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>✅ Click-wrap (El Seguro):</strong></p>
+                            <p>La página te OBLIGA a marcar una casilla "He leído y acepto los Términos" antes de continuar.</p>
+                            <p>Legalmente muy sólidos porque demuestras que tuviste la oportunidad de leer y aceptaste expresamente.</p>
+                            <br>
+                            <p><strong>⚠️ Browse-wrap (El Débil):</strong></p>
+                            <p>La página dice en letras pequeñas: "Al usar este sitio aceptas nuestros términos". No das clic en nada.</p>
+                            <p>Legalmente muy débiles en México porque es difícil probar que el usuario vio y aceptó las reglas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Contratos de Adhesión
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>¿Qué son?</strong> Contratos donde la empresa pone todas las reglas y tú solo puedes "Lo tomas o lo dejas". No hay negociación.</p>
+                            <p><strong>Ejemplos:</strong> Netflix, Spotify, Facebook, Gmail</p>
+                            <p><strong>Protección:</strong> La ley protege contra "Cláusulas Abusivas". Si un contrato dice "No puedes demandarnos", un juez puede anular esa cláusula aunque hayas dado clic en "Aceptar".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Smart Contracts (El Futuro)
+                        <span>+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>¿Qué son?</strong> Programas informáticos (usando Blockchain) que ejecutan acuerdos automáticamente: "Si X pasa, entonces paga Y".</p>
+                            <p><strong>El Reto:</strong> En México no tienen regulación específica. Si hay un error en el código (un bug) que te hace perder dinero, es difícil demandar porque no hay un responsable central.</p>
+                            <p>⚠️ La ley tradicional batalla para resolver problemas con Smart Contracts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-quiz">
+                <div class="quiz-question">❓ ¿Qué tipo de contrato es más válido legalmente?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        A) Browse-wrap: Solo navegar en el sitio
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">
+                        B) Click-wrap: Marcar casilla "Acepto"
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        C) Ambos tienen la misma validez
+                    </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">
+                        D) Ninguno es válido en México
+                    </div>
+                </div>
+                <div class="quiz-result"></div>
+            </div>
+
+            <div class="opinion-box">
+                <p>"Nadie lee los 'Términos y Condiciones'. Es absurdo que legalmente cuente como que 'aceptaste' algo que está diseñado para no leerse."</p>
+                <p class="opinion-author">— Dayanna Laetitia Morfin Robles</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h2>📚 Investigación realizada por:</h2>
+        <div class="author-grid">
+            <div class="author-card">
+                <h3>Dulce Daniela Aguilar Aviña</h3>
+            </div>
+            <div class="author-card">
+                <h3>Margarita Berver Bautista</h3>
+            </div>
+            <div class="author-card">
+                <h3>Dayanna Laetitia Morfin Robles</h3>
+            </div>
+            <div class="author-card">
+                <h3>Gloria Ximena Rodríguez Flores</h3>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.9;">Materia: Legislación y Derecho Informático</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">© 2025 - Navegando el Mundo Digital con Marco Legal</p>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Scroll suave al inicio del contenido
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('span');
+            
+            // Toggle active class
+            content.classList.toggle('active');
+            
+            // Change icon
+            icon.textContent = content.classList.contains('active') ? '−' : '+';
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const resultDiv = element.parentElement.nextElementSibling;
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            
+            // Desactivar todas las opciones
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (isCorrect) {
+                element.style.background = '#51cf66';
+                element.style.color = 'white';
+                resultDiv.className = 'quiz-result correct';
+                resultDiv.textContent = '✓ ¡Correcto! Excelente conocimiento del derecho informático.';
+            } else {
+                element.style.background = '#ff6b6b';
+                element.style.color = 'white';
+                resultDiv.className = 'quiz-result incorrect';
+                resultDiv.textContent = '✗ Incorrecto. Revisa el contenido para aprender más.';
+            }
+            
+            // Resaltar la respuesta correcta
+            options.forEach(opt => {
+                if (opt.onclick.toString().includes('true')) {
+                    opt.style.background = '#51cf66';
+                    opt.style.color = 'white';
+                    opt.style.border = '2px solid #51cf66';
+                }
+            });
+        }
+
+        // Animación de entrada para las tarjetas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las tarjetas
+        document.querySelectorAll('.card, .stat-card, .image-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Scroll suave para el indicador
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.nav-tabs').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Efecto de hover en las estadísticas
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+
+        // Auto-cerrar otros acordeones cuando se abre uno nuevo
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const currentAccordion = this.closest('.accordion');
+                const allHeaders = currentAccordion.querySelectorAll('.accordion-header');
+                const allContents = currentAccordion.querySelectorAll('.accordion-content');
+                
+                allHeaders.forEach((h, index) => {
+                    if (h !== this) {
+                        allContents[index].classList.remove('active');
+                        h.querySelector('span').textContent = '+';
+                    }
+                });
+            });
+        });
+
+        // Efecto parallax suave en el hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+
+        // Contador animado para las estadísticas
+        function animateCounter(element, target, duration) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '%';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '%';
+                }
+            }, 16);
+        }
+
+        // Iniciar contador cuando la sección sea visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target.textContent === '75%') {
+                    const numberElement = entry.target;
+                    numberElement.textContent = '0%';
+                    animateCounter(numberElement, 75, 2000);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            if (stat.textContent === '75%') {
+                statsObserver.observe(stat);
+            }
+        });
+
+        // Efecto de escritura para el título principal
+        const heroTitle = document.querySelector('.hero h1');
+        const originalText = heroTitle.textContent;
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < originalText.length) {
+                heroTitle.textContent = originalText.substring(0, charIndex + 1);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+
+        // Desactivar temporalmente el efecto de escritura para mejor rendimiento
+        // window.addEventListener('load', () => {
+        //     heroTitle.textContent = '';
+        //     typeWriter();
+        // });
+
+        // Botón para volver arriba
+        const scrollTopBtn = document.createElement('button');
+        scrollTopBtn.innerHTML = '↑';
+        scrollTopBtn.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        `;
+
+        document.body.appendChild(scrollTopBtn);
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                scrollTopBtn.style.opacity = '1';
+            } else {
+                scrollTopBtn.style.opacity = '0';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        scrollTopBtn.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.1) rotate(360deg)';
+            this.style.transition = 'transform 0.5s ease';
+        });
+
+        scrollTopBtn.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1) rotate(0deg)';
+        });
+
+        // Tooltips informativos
+        const createTooltip = (text) => {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'custom-tooltip';
+            tooltip.textContent = text;
+            tooltip.style.cssText = `
+                position: absolute;
+                background: rgba(0, 0, 0, 0.9);
+                color: white;
+                padding: 8px 12px;
+                border-radius: 6px;
+                font-size: 14px;
+                pointer-events: none;
+                z-index: 10000;
+                white-space: nowrap;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            `;
+            return tooltip;
+        };
+
+        // Mejorar accesibilidad de los quiz
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.setAttribute('role', 'button');
+            option.setAttribute('tabindex', '0');
+            
+            option.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    option.click();
+                }
+            });
+        });
+
+        // Efecto de confeti cuando se acierta una respuesta
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#51cf66', '#ffd93d', '#ff6b6b'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    top: -10px;
+                    left: ${Math.random() * 100}vw;
+                    opacity: 1;
+                    transform: rotate(${Math.random() * 360}deg);
+                    animation: fall ${2 + Math.random() * 2}s linear forwards;
+                    pointer-events: none;
+                    z-index: 10000;
+                `;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Agregar animación de caída
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    top: 100vh;
+                    opacity: 0;
+                    transform: translateX(${Math.random() * 200 - 100}px) rotate(${Math.random() * 720}deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Modificar la función checkAnswer para incluir confeti
+        const originalCheckAnswer = window.checkAnswer;
+        window.checkAnswer = function(element, isCorrect) {
+            originalCheckAnswer(element, isCorrect);
+            if (isCorrect) {
+                setTimeout(createConfetti, 300);
+            }
+        };
+
+        // Modo oscuro toggle (opcional)
+        const darkModeToggle = document.createElement('button');
+        darkModeToggle.innerHTML = '🌙';
+        darkModeToggle.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #667eea;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        `;
+
+        document.body.appendChild(darkModeToggle);
+
+        let isDarkMode = false;
+        darkModeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.body.style.filter = 'invert(1) hue-rotate(180deg)';
+                darkModeToggle.innerHTML = '☀️';
+                darkModeToggle.style.filter = 'invert(1) hue-rotate(180deg)';
+            } else {
+                document.body.style.filter = 'none';
+                darkModeToggle.innerHTML = '🌙';
+                darkModeToggle.style.filter = 'none';
+            }
+        });
+
+        // Guardar progreso del usuario en localStorage
+        const saveProgress = (section) => {
+            const progress = JSON.parse(localStorage.getItem('derechoProgress') || '{}');
+            progress[section] = true;
+            progress.lastVisit = new Date().toISOString();
+            localStorage.setItem('derechoProgress', JSON.stringify(progress));
+        };
+
+        // Cargar progreso guardado
+        const loadProgress = () => {
+            const progress = JSON.parse(localStorage.getItem('derechoProgress') || '{}');
+            if (progress.lastVisit) {
+                const lastVisit = new Date(progress.lastVisit);
+                const now = new Date();
+                const daysSince = Math.floor((now - lastVisit) / (1000 * 60 * 60 * 24));
+                console.log(`Última visita hace ${daysSince} días`);
+            }
+        };
+
+        loadProgress();
+
+        // Guardar cuando se cambia de sección
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sectionName = btn.textContent.trim();
+                saveProgress(sectionName);
+            });
+        });
+
+        // Barra de progreso de lectura
+        const progressBar = document.createElement('div');
+        progressBar.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s ease;
+        `;
+        document.body.appendChild(progressBar);
+
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrolled = window.pageYOffset;
+            const progress = (scrolled / documentHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Mensaje de bienvenida
+        setTimeout(() => {
+            const welcome = document.createElement('div');
+            welcome.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                z-index: 10001;
+                text-align: center;
+                max-width: 400px;
+                animation: fadeIn 0.5s ease;
+            `;
+            welcome.innerHTML = `
+                <h3 style="color: #667eea; margin-bottom: 1rem;">¡Bienvenido! 👋</h3>
+                <p style="color: #333; margin-bottom: 1.5rem;">Explora los 7 temas fundamentales del Derecho Informático en México de forma interactiva.</p>
+                <button onclick="this.parentElement.remove()" style="
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                    border: none;
+                    padding: 10px 30px;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    font-size: 16px;
+                    font-weight: bold;
+                ">¡Comenzar!</button>
+            `;
+            
+            const visitCount = parseInt(localStorage.getItem('visitCount') || '0');
+            if (visitCount === 0) {
+                document.body.appendChild(welcome);
+            }
+            localStorage.setItem('visitCount', (visitCount + 1).toString());
+        }, 1000);
+
+        console.log('🎓 Derecho Informático en México - Página interactiva cargada exitosamente');
+        console.log('📚 Desarrollado con información de investigación académica');
+        console.log('⚖️ Contenido basado en legislación mexicana vigente');
+    </script>
+</body>
+</html>
